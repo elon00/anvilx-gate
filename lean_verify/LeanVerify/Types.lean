@@ -1,12 +1,9 @@
+-- Grounded in anvilx-gate (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def anvilx_gateUnitCostWei : Nat := 100000
+def anvilx_gateMaxCap : Nat := 10000
+def anvilx_gateDecimals : Nat := 18
+inductive AnvilxGateErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
